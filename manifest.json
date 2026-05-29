@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Table Grabber",
+  "version": "1.1.0",
+  "description": "智能网页表格抓取大师：一键突破反爬，全自动翻页，轻松将任何网页表格导出为 Excel(CSV)。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Smart Table Grabber",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"]
+    }
+  ]
+}
